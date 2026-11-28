@@ -1954,6 +1954,7 @@ window.__ENCRYPTED_TG_PAYLOAD__ = '{"v":1,"enc":"aes-gcm","salt":"yd/NC/K8zcBDwi
       var id = m.id ? String(m.id) : ('r' + (m.ts || Date.now()));
       var list = state.chat[room] || (state.chat[room] = []);
       for (var i = 0; i < list.length; i += 1) if (list[i].id === id) return;
+      if (list.some(function (x) { return x.from === 'me' && x.text === String(m.text) && Math.abs(Number(x.ts) - Number(m.ts)) < 15000; })) return;
 
       var from = m.from;
       if (!from) {
