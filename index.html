@@ -642,6 +642,75 @@ a{color:var(--purple);text-decoration:none}
 .toast.is-on{opacity:1;transform:translate(-50%,0)}
 
 /* ==========================================================================
+   8.5 3D 클레이 오피스
+   ========================================================================== */
+.o3d-card{position:relative;background:#fff;border:1px solid #f1eefb;border-radius:var(--r-xl);padding:10px;box-shadow:var(--shadow-md)}
+.o3d-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:4px 4px 9px;flex-wrap:wrap}
+.o3d-bar .t{display:flex;align-items:baseline;gap:8px;min-width:0}
+.o3d-bar strong{font-size:14.5px;font-weight:850;letter-spacing:-.03em}
+.o3d-bar small{font-size:11px;color:var(--muted);font-weight:650}
+.o3d-zones{display:flex;gap:5px;overflow-x:auto;scrollbar-width:none;padding-bottom:1px}
+.o3d-zones::-webkit-scrollbar{display:none}
+.o3d-zone{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 11px;font-size:11.5px;font-weight:750;color:var(--ink-2);white-space:nowrap;transition:.15s ease}
+.o3d-zone:hover{border-color:#d9d1f7;background:#faf8ff}
+.o3d-zone.is-active{background:linear-gradient(150deg,#7d5ef9,var(--purple-600));color:#fff;border-color:transparent;box-shadow:0 8px 16px -12px rgba(108,76,241,.9)}
+
+.o3d-stage{position:relative;border-radius:18px;overflow:hidden;background:#eadccb;height:clamp(340px,58vh,620px);isolation:isolate}
+.o3d-stage::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;border-radius:18px;box-shadow:inset 0 0 90px rgba(70,40,20,.16),inset 0 -50px 90px -40px rgba(60,30,10,.35)}
+#officeCanvas{position:absolute;inset:0;display:block;width:100%;height:100%;touch-action:none;cursor:grab;z-index:1}
+#officeCanvas.is-drag{cursor:grabbing}
+.o3d-overlay{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:4;transform:translateZ(0)}
+
+.b3d{position:absolute;left:0;top:0;opacity:0;transform:translate(-50%,-100%) scale(.86);transition:opacity .2s ease,transform .3s cubic-bezier(.2,.9,.3,1.45);max-width:min(196px,43vw);background:#fff;border-radius:13px;padding:6px 10px 7px;font-size:12px;font-weight:700;line-height:1.34;color:#332b48;box-shadow:0 12px 22px -10px rgba(40,20,80,.55),0 0 0 1px rgba(90,59,224,.14),0 1px 0 rgba(255,255,255,.9) inset;border:1px solid rgba(124,92,216,.16);white-space:normal;word-break:keep-all}
+.b3d.is-on{opacity:1;transform:translate(-50%,-100%) scale(1)}
+.b3d.is-real{background:linear-gradient(160deg,#fff,#f6f1ff);border-color:rgba(124,92,216,.26);box-shadow:0 14px 26px -15px rgba(90,59,224,.55),0 0 0 1px rgba(255,255,255,.9) inset}
+.b3d b{display:block;font-size:9.5px;color:#8a7bb8;margin-bottom:1px;letter-spacing:-.01em}
+.b3d::after{content:"";position:absolute;left:50%;bottom:-5px;width:10px;height:10px;background:#fff;border-right:1px solid rgba(124,92,216,.1);border-bottom:1px solid rgba(124,92,216,.1);transform:translateX(-50%) rotate(45deg);border-radius:0 0 2px 0}
+.b3d.is-real::after{background:#f8f4ff}
+
+.zone-label{position:absolute;left:0;top:0;transform:translate(-50%,-50%);display:inline-flex;align-items:center;gap:4px;padding:4px 9px;border-radius:999px;background:rgba(255,255,255,.82);color:#4b4166;font-size:10.5px;font-weight:800;letter-spacing:-.02em;box-shadow:0 7px 16px -10px rgba(30,10,70,.65);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);white-space:nowrap;opacity:0;transition:opacity .2s ease;pointer-events:none}
+
+.o3d-ctrl{position:absolute;top:10px;right:10px;z-index:6;display:flex;flex-direction:column;gap:6px}
+.o3d-ctrl button{width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.75);background:rgba(255,255,255,.8);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#413a55;font-size:15px;font-weight:800;display:grid;place-items:center;box-shadow:0 7px 16px -10px rgba(30,10,70,.7)}
+.o3d-ctrl button:hover{background:#fff;color:var(--purple-600)}
+.o3d-status{position:absolute;left:10px;top:10px;z-index:7;max-width:70%;padding:5px 11px;border-radius:999px;background:rgba(28,22,44,.62);color:#fff;font-size:10.5px;font-weight:700;letter-spacing:-.01em;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);opacity:0;transition:opacity .22s ease;pointer-events:none}
+.o3d-status.is-on{opacity:1}
+
+.o3d-strip{position:absolute;left:8px;right:8px;bottom:8px;z-index:5;display:flex;gap:3px;overflow-x:auto;padding:5px;border-radius:15px;background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 10px 24px -16px rgba(20,10,50,.8),0 0 0 1px rgba(255,255,255,.6) inset;scrollbar-width:none}
+.o3d-strip::-webkit-scrollbar{display:none}
+.o3d-chip{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:2px;border:0;background:transparent;padding:3px 7px 2px;border-radius:11px;font-size:10px;font-weight:800;color:#4a4460;letter-spacing:-.02em;white-space:nowrap}
+.o3d-chip .sw{width:25px;height:25px;border-radius:50%;box-shadow:inset 0 -4px 7px rgba(0,0,0,.13),inset 0 3px 5px rgba(255,255,255,.45),0 3px 7px -3px rgba(0,0,0,.45)}
+.o3d-chip:hover{background:rgba(255,255,255,.9)}
+.o3d-chip.is-active{background:#fff;box-shadow:0 5px 12px -8px rgba(60,30,120,.75)}
+
+.o3d-tools{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 4px 2px;flex-wrap:wrap}
+.chatter-btn{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;border:0;background:#f0eef6;color:#7c7690;font-size:12.5px;font-weight:800;letter-spacing:-.02em;transition:.2s ease}
+.chatter-btn .dot{width:8px;height:8px;border-radius:50%;background:#b9b3c9;transition:.2s}
+.chatter-btn b{font-size:10px;padding:2px 7px;border-radius:999px;background:rgba(255,255,255,.5);letter-spacing:.02em}
+.chatter-btn.is-on{background:linear-gradient(150deg,#ff9ec9,#ef6aa8);color:#fff;box-shadow:0 10px 22px -12px rgba(239,106,168,.95)}
+.chatter-btn.is-on .dot{background:#fff;animation:blink 1.6s ease-in-out infinite}
+.chatter-btn.is-on b{background:rgba(255,255,255,.28)}
+.skin-row{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.skin-row .lbl{font-size:10.5px;font-weight:800;color:#a29bb8;letter-spacing:-.02em;margin-right:1px}
+.skin-btn{display:inline-flex;align-items:center;gap:5px;padding:5px 9px;border-radius:999px;border:1px solid var(--line);background:#fff;font-size:11px;font-weight:750;color:#5c5674}
+.skin-btn .sw{width:11px;height:11px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06)}
+.skin-btn.is-active{border-color:transparent;color:#fff;background:linear-gradient(150deg,#7d5ef9,#5a3be0)}
+.o3d-zonelist{display:flex;gap:6px;flex-wrap:wrap;padding:12px 4px 2px}
+
+.o3d-fallback{position:absolute;inset:0;display:none;background:#2a2320}
+.o3d-fallback img{display:block;width:100%;height:100%;object-fit:cover}
+.o3d-stage.is-flat .o3d-fallback{display:block}
+.o3d-stage.is-flat #officeCanvas{visibility:hidden}
+.o3d-stage.is-flat .o3d-ctrl{display:none}
+@media (max-width:900px){
+  .o3d-stage{height:clamp(300px,52vh,520px)}
+  .o3d-bar small{display:none}
+  .o3d-strip{left:5px;right:5px;bottom:5px}
+  .o3d-chip .sw{width:22px;height:22px}
+  .b3d{font-size:11px;max-width:42vw}
+}
+
+/* ==========================================================================
    9. 모바일
    ========================================================================== */
 .tabbar{display:none}
@@ -711,7 +780,7 @@ a{color:var(--purple);text-decoration:none}
       <h2>도윤 AI 오피스</h2>
       <p class="lede">찌리리와 찌리리 하청이 일하는<br>하이브리드 워크스페이스</p>
       <ul class="gate-points">
-        <li><span>🗺️</span> 오피스 맵 · 8개 구역</li>
+        <li><span>🏢</span> 3D 클레이 오피스 · 직원 7명</li>
         <li><span>💬</span> 회의실 · 텔레그램 양방향</li>
         <li><span>📊</span> 스케줄 6종 · 안건 관리</li>
         <li><span>⚡</span> AI한도 · 서비스별 사용량</li>
@@ -794,22 +863,46 @@ a{color:var(--purple);text-decoration:none}
 
       <!-- ============================ 오피스 맵 ============================ -->
       <section class="view is-active" id="view-map" data-view="map">
-        <div class="view-head">
-          <div>
-            <h3>오피스 맵</h3>
-            <p>핀을 누르면 구역 상세가 열립니다 · 찌리리는 지휘실에 있어요</p>
+        <div class="o3d-card">
+          <div class="o3d-bar">
+            <div class="t">
+              <strong>3D 클레이 오피스</strong>
+              <small id="o3dMeta">찌리리 · 찌리리2 · 뮤즈 · 키링 + AI 직원 3명</small>
+            </div>
+            <div class="o3d-zones" id="zonePills" role="group" aria-label="구역으로 이동"></div>
           </div>
-          <span class="badge live" id="mapZoneCount">7개 구역</span>
+
+          <div class="o3d-stage" id="stage3d">
+            <canvas id="officeCanvas" aria-label="3D 클레이 오피스 — 캐릭터를 누르면 상태창이 열립니다"></canvas>
+            <div class="o3d-overlay" id="labels3d"></div>
+            <div class="o3d-overlay" id="bubbles3d"></div>
+            <div class="o3d-status" id="o3dStatus">3D 준비 중…</div>
+            <div class="o3d-ctrl">
+              <button type="button" id="o3dZoomIn" aria-label="확대">+</button>
+              <button type="button" id="o3dZoomOut" aria-label="축소">−</button>
+              <button type="button" id="o3dZoomReset" aria-label="시점 초기화" title="시점 초기화">⛶</button>
+            </div>
+            <div class="o3d-strip" id="charStrip" role="group" aria-label="오피스 직원"></div>
+
+            <div class="o3d-fallback" id="mapStage">
+              <img id="officeMap" src="office-map.png" alt="도윤 AI 오피스 2.5D 평면도 — 좌측 대회의실, 중앙 지휘실, 우측 라운지와 커피바">
+            </div>
+          </div>
+
+          <div class="o3d-tools">
+            <button type="button" class="chatter-btn is-on" id="chatterBtn" aria-pressed="true">
+              <span class="dot"></span>수다모드 <b id="chatterState">ON</b>
+            </button>
+            <div class="skin-row">
+              <span class="lbl">스킨</span>
+              <div class="skin-row" id="skinChips"></div>
+            </div>
+          </div>
         </div>
 
-        <div class="map-card">
-          <div class="map-stage" id="mapStage">
-            <img id="officeMap" src="office-map.png" alt="도윤 AI 오피스 평면도 — 좌측 대회의실, 중앙 지휘실, 주변 작업 데스크, 우측 하단 라운지와 커피바">
-            <!-- 핀은 스크립트가 그립니다 -->
-          </div>
-          <div class="map-legend" id="mapLegend"></div>
-          <p class="map-tip">핑크 ㅈ = 찌리리 · 보라 = 찌리리 하청 · 청록 = 뮤즈 · 나머지는 구역별 색상</p>
-        </div>
+        <div class="o3d-zonelist" id="zoneChips"></div>
+        <div class="map-legend" id="mapLegend" hidden></div>
+        <p class="map-tip" id="mapTip">드래그로 시점 회전 · 휠/핀치로 확대 · 캐릭터나 아래 이름을 누르면 상태·지시 창이 열립니다 · 구역을 누르면 카메라가 이동합니다</p>
       </section>
 
       <!-- ============================= 회의실 ============================= -->
@@ -830,6 +923,10 @@ a{color:var(--purple);text-decoration:none}
             <button class="mention-btn" type="button" data-mention="@찌리리">@찌리리</button>
             <button class="mention-btn" type="button" data-mention="@찌리리2">@찌리리2</button>
             <button class="mention-btn" type="button" data-mention="@뮤즈">@뮤즈</button>
+            <button class="mention-btn" type="button" data-mention="@키링">@키링</button>
+            <button class="mention-btn" type="button" data-mention="@제미나이">@제미나이</button>
+            <button class="mention-btn" type="button" data-mention="@ChatGPT">@ChatGPT</button>
+            <button class="mention-btn" type="button" data-mention="@Cue">@Cue</button>
           </div>
 
           <form class="composer" id="composer" autocomplete="off">
@@ -984,6 +1081,20 @@ a{color:var(--purple);text-decoration:none}
               <p class="sync-state" id="syncState">마지막 확인 · 없음</p>
             </div>
 
+            <!-- 키링 연동 -->
+            <div class="card sync-card" id="keyringCard">
+              <div class="card-head">
+                <h2><span class="ico">🔑</span>키링 연동 설정</h2>
+                <span class="badge" id="keyringBadge">미연결</span>
+              </div>
+              <p class="hint">키링(Keyring) API · Webhook · Bot URL을 넣어 두면 오피스에서 <strong>@키링</strong>에게 바로 지시를 보낼 수 있습니다. 주소는 이 브라우저에만 저장되고, 키링 쪽 연결은 직접 하시면 됩니다.</p>
+              <div class="field-row">
+                <input id="keyringInput" type="url" inputmode="url" spellcheck="false" placeholder="https://... (키링 엔드포인트)">
+                <button class="btn primary" id="keyringSaveBtn" type="button">저장</button>
+              </div>
+              <p class="sync-state" id="keyringState">마지막 확인 · 없음</p>
+            </div>
+
             <!-- 오늘 요약 -->
             <div class="card">
               <div class="card-head">
@@ -1076,11 +1187,12 @@ a{color:var(--purple);text-decoration:none}
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<!-- AES-GCM 텔레그램 설정 페이로드 (PBKDF2-SHA256 250k · 평문 토큰 없음) -->
 <script>
-/* AES-GCM 텔레그램 설정 페이로드 (PBKDF2-SHA256 250k · 평문 토큰 없음) */
-window.__ENCRYPTED_TG_PAYLOAD__ = '{"v":1,"enc":"aes-gcm","salt":"yd/NC/K8zcBDwiRMTdtGbg==","iv":"+TrSvQfhVloXDRGK","ct":"cx79b3Pf3ZKMBuUvutiQAt1lOtJxprlqG8UuAba+JWk7O2oupTSmMC/YAY5ALfyxSXOkCVWL7g4YkaFMJjJnADIo0MuyhxbKeEXEwo9IeTG2QFpDd/D+LtyX3d+aqF33AeHPD3TTsfnrITmKdO3GBfZM08lM9QPgJx/bi/3+h2hmpmlNgFbV","iterations":250000}';
+window.__ENCRYPTED_TG_PAYLOAD__ = '{"v":1,"enc":"aes-gcm","salt":"kn6NdCP3OSQSh6XTuIWZrQ==","iv":"1qZodDy+YcU0Z9gr","ct":"OL1D/2Llulj/4oHBUwYaUGVFjl1yOOWtoXM/ZSX0IvJ5fX5tDRuldRIX9nZvxritgDg/zF2n9zQrMeiH2I0l4ALpmrtpVHvMDKZgdpPdJeketFbndMMU9CHFweCoDtUpZFiBIff4VCBUTEzFMUGw4BJvkQy2CFr+A0QqQx710pJybelUlCMc","iterations":250000}';
 </script>
 
+<script src="office3d.js"></script>
 <script>
 /* ============================================================================
  * 도윤 AI 오피스 — 단일 파일 하이브리드 웹앱 (PWA)
@@ -1118,7 +1230,10 @@ window.__ENCRYPTED_TG_PAYLOAD__ = '{"v":1,"enc":"aes-gcm","salt":"yd/NC/K8zcBDwi
     settings: 'doyoonOffice.settings.v1',
     chat: 'doyoonOffice.chat.v1',
     ai: 'doyoonOffice.aiUsage.v1',
-    tg: 'doyoonOffice.tg.v1'
+    tg: 'doyoonOffice.tg.v1',
+    keyring: 'doyoonOffice.keyring.v1',
+    skin: 'doyoonOffice.office3dSkin.v1',
+    chatter: 'doyoonOffice.office3dChatter.v1'
   };
 
   var store = {
@@ -1174,7 +1289,7 @@ window.__ENCRYPTED_TG_PAYLOAD__ = '{"v":1,"enc":"aes-gcm","salt":"yd/NC/K8zcBDwi
   }
 
   /* 멘션 하이라이트 — @찌리리2 를 @찌리리 보다 먼저 매칭 */
-  var MENTION_RE = /@(찌리리2|찌리리|뮤즈|all)/g;
+  var MENTION_RE = /@(찌리리2|찌리리|뮤즈|키링|제미나이|ChatGPT|Cue|all)/g;
   function highlightMentions(text) {
     return escapeHtml(text).replace(MENTION_RE, '<span class="mention">@$1</span>');
   }
@@ -1197,22 +1312,59 @@ window.__ENCRYPTED_TG_PAYLOAD__ = '{"v":1,"enc":"aes-gcm","salt":"yd/NC/K8zcBDwi
    * 2. 데이터 정의
    * ------------------------------------------------------------------ */
   var TABS = {
-    map: { title: '오피스 맵', sub: '찌리리와 팀이 어디서 일하는지 한눈에' },
+    map: { title: '오피스 맵', sub: '3D 클레이 오피스 — 캐릭터가 살아 움직여요' },
     chat: { title: '회의실', sub: '대회의실 · 지휘실 · 라운지' },
     dashboard: { title: '대시보드', sub: '오피스 가동 현황과 오늘 할 일' },
     ai: { title: 'AI한도', sub: 'AI 서비스별 사용량과 초기화 시각' }
   };
 
   var ROOMS = {
-    all: { id: 'all', name: '대회의실', tag: '@all', emoji: '🏛️', desc: '🏛️ 공모전 · 프로젝트 · 전원 8명' },
-    command: { id: 'command', name: '지휘실', tag: '', emoji: '💜', desc: '💜 찌리리 · 컨트롤타워' },
-    lounge: { id: 'lounge', name: '라운지', tag: '', emoji: '☕', desc: '☕ 커피바 · 잡담' }
+    all: { id: 'all', name: '대회의실', tag: '@all', emoji: '🏛️', desc: '🏛️ 공모전 · 프로젝트 · 전원 7명', wire: 'all' },
+    command: { id: 'command', name: '지휘실', tag: '', emoji: '💜', desc: '💜 찌리리 · 컨트롤타워', wire: 'command' },
+    lounge: { id: 'lounge', name: '라운지', tag: '', emoji: '☕', desc: '☕ 커피바 · 잡담', wire: 'lounge' },
+    keyring: { id: 'keyring', name: '키링', tag: '1:1', emoji: '🔑', desc: '🔑 키링 1:1 · room="키링"', wire: '키링' }
   };
+
+  /* OfficeChat.gs 는 room/author 를 자유 문자열로 다룹니다.
+     키링은 room="키링", author="키링" 으로 들어오므로 여기서 정규화합니다. */
+  function roomKeyOf(raw) {
+    var s = String(raw == null ? '' : raw).replace(/\s+/g, '').toLowerCase();
+    if (!s) return 'all';
+    if (s === '키링' || s === 'keyring') return 'keyring';
+    if (s === '지휘실' || s === 'command') return 'command';
+    if (s === '라운지' || s === 'lounge') return 'lounge';
+    if (s === '대회의실' || s === 'all' || s === '전체') return 'all';
+    return ROOMS[raw] ? raw : 'all';
+  }
+
+  function wireRoom(room) {
+    return (ROOMS[room] && ROOMS[room].wire) || room;
+  }
+
+  function senderKeyOf(given, author) {
+    if (given && SENDERS[given]) return given;
+    var a = String(author == null ? '' : author).toLowerCase();
+    if (!a) return 'sub';
+    if (/찌리리\s*2|찌리리2|하청|jungdoyoon2|ziriri2/.test(a)) return 'sub';
+    if (/키링|keyring/.test(a)) return 'keyring';
+    if (/뮤즈|muse/.test(a)) return 'muse';
+    if (/제미나이|gemini/.test(a)) return 'gemini';
+    if (/chatgpt|gpt|지피티/.test(a)) return 'chatgpt';
+    if (/cue|큐이|큐\b/.test(a)) return 'cue';
+    if (/정도윤|doyoon/.test(a)) return 'me';
+    if (/찌리리|ziriri/.test(a)) return 'ziriri';
+    if (/시스템|system/.test(a)) return 'system';
+    return 'sub';
+  }
 
   var SENDERS = {
     ziriri: { name: '찌리리', emoji: 'ㅈ' },
-    sub: { name: '찌리리 하청', emoji: '하' },
+    sub: { name: '찌리리2', emoji: '하' },
     muse: { name: '뮤즈', emoji: '뮤' },
+    keyring: { name: '키링', emoji: '🔑' },
+    gemini: { name: '제미나이', emoji: '✨' },
+    chatgpt: { name: 'ChatGPT', emoji: '🌀' },
+    cue: { name: 'Cue', emoji: '🎧' },
     me: { name: '정도윤', emoji: '윤' },
     system: { name: '시스템', emoji: '•' }
   };
@@ -1347,6 +1499,7 @@ window.__ENCRYPTED_TG_PAYLOAD__ = '{"v":1,"enc":"aes-gcm","salt":"yd/NC/K8zcBDwi
     chat: {},
     ai: {},
     agendaFilter: 'all',
+    keyring: { url: '', checkedAt: 0 },
     lastSyncAt: 0,
     pollTimer: null,
     syncCheckedAt: 0
@@ -1586,6 +1739,7 @@ window.__ENCRYPTED_TG_PAYLOAD__ = '{"v":1,"enc":"aes-gcm","salt":"yd/NC/K8zcBDwi
     if (tab === 'chat') { renderMessages(); scrollMessages(); }
     if (tab === 'ai') { checkAiResets(); renderAi(); tickAi(); }
     if (tab === 'dashboard') refreshSyncUI();
+    if (window.Office3D) window.Office3D.setActive(tab === 'map');
   }
 
   /* ------------------------------------------------------------------ *
@@ -1618,7 +1772,7 @@ window.__ENCRYPTED_TG_PAYLOAD__ = '{"v":1,"enc":"aes-gcm","salt":"yd/NC/K8zcBDwi
       chip.addEventListener('click', function () { openZone(z.id); });
       legend.appendChild(chip);
     });
-    $('mapZoneCount').textContent = ZONES.length + '개 구역';
+    $('mapZoneCount') && ($('mapZoneCount').textContent = ZONES.length + '개 구역');
   }
 
   function accentColor(accent) {
@@ -1824,6 +1978,190 @@ window.__ENCRYPTED_TG_PAYLOAD__ = '{"v":1,"enc":"aes-gcm","salt":"yd/NC/K8zcBDwi
     return pushMessage(room, { id: newId('sys'), room: room, from: 'system', text: text, ts: Date.now() });
   }
 
+  /* 3D 오피스에 새 대화 알리기 (@all → 대회의실 소집, 키링 1:1 → 카메라 포커스) */
+  function notifyOfficeChat(room, msg) {
+    if (!window.Office3D || !msg) return;
+    try {
+      var text = String(msg.text || '');
+      if (/@all(\s|$)/.test(text)) window.Office3D.gather(16);
+      else if (room === 'keyring' && window.Office3D.focus) window.Office3D.focus('keyring');
+    } catch (e) {}
+  }
+
+  /* ------------------------------------------------------------------ *
+   * 11.5 3D 오피스 · 키링 연동
+   * ------------------------------------------------------------------ */
+  function latestMessageFrom(id) {
+    var best = null;
+    Object.keys(state.chat).forEach(function (room) {
+      (state.chat[room] || []).forEach(function (m) {
+        if (!m || m.from !== id) return;
+        if (!best || (m.ts || 0) > (best.ts || 0)) best = m;
+      });
+    });
+    return best;
+  }
+
+  function openClayCharacter(id) {
+    var info = (window.Office3D && window.Office3D.info) ? window.Office3D.info(id) : null;
+    if (!info) return;
+    var ico = $('modalIco');
+    if (ico) {
+      ico.textContent = String(info.name).slice(0, 1);
+      ico.style.background = 'linear-gradient(160deg,' + (info.color2 || info.color) + ',' + info.color + ')';
+    }
+    $('modalTitle').textContent = info.name;
+    $('modalRole').textContent = info.role;
+
+    var body = $('modalBody');
+    body.innerHTML = '';
+    var lines = [];
+    var latest = latestMessageFrom(id);
+    lines.push(info.tag ? (info.tag + ' · ' + info.role) : info.role);
+    lines.push(latest ? '최근 대화 — “' + latest.text + '”' : '아직 말이 없어요. 수다모드가 켜져 있으면 먼저 말을 걸어요.');
+    if (id === 'keyring') lines.push('키링 1:1 방은 room="키링" 으로 연결됩니다. 아래에서 바로 부를 수 있어요.');
+    lines.forEach(function (line) {
+      var row = document.createElement('p');
+      row.className = 'sheet-line';
+      row.innerHTML = '<span class="b"></span><span>' + escapeHtml(line) + '</span>';
+      body.appendChild(row);
+    });
+
+    var meta = $('modalMeta');
+    meta.innerHTML = '';
+    ['지휘실', '수다모드', info.tag || '오피스'].forEach(function (tag) {
+      if (!tag) return;
+      var chip = document.createElement('span');
+      chip.className = 'tag';
+      chip.textContent = '#' + tag;
+      meta.appendChild(chip);
+    });
+
+    var actions = $('modalActions');
+    actions.innerHTML = '';
+    var call = document.createElement('button');
+    call.type = 'button';
+    call.className = 'btn primary';
+    call.textContent = id === 'keyring' ? '키링 1:1 방 열기' : '회의실에서 부르기';
+    call.addEventListener('click', function () {
+      closeZone();
+      setRoom(id === 'keyring' ? 'keyring' : (state.room === 'keyring' ? 'all' : state.room));
+      switchTab('chat');
+      insertMention(info.mention);
+      toast(info.name + '을(를) 불렀습니다.');
+    });
+    actions.appendChild(call);
+
+    var closeBtn = document.createElement('button');
+    closeBtn.type = 'button';
+    closeBtn.className = 'btn';
+    closeBtn.textContent = '닫기';
+    closeBtn.addEventListener('click', closeZone);
+    actions.appendChild(closeBtn);
+
+    $('mapModal').classList.add('is-open');
+    $('mapModal').setAttribute('aria-hidden', 'false');
+    document.body.dataset.modal = 'char-' + id;
+  }
+
+  function renderZoneChips() {
+    var wrap = $('zoneChips');
+    if (!wrap) return;
+    wrap.innerHTML = '';
+    ZONES.forEach(function (z) {
+      var chip = document.createElement('button');
+      chip.type = 'button';
+      chip.className = 'legend-chip';
+      chip.innerHTML = '<i style="background:' + accentColor(z.accent) + '"></i>' + escapeHtml(z.name);
+      chip.addEventListener('click', function () { openZone(z.id); });
+      wrap.appendChild(chip);
+    });
+  }
+
+  function initOffice3d() {
+    var stage = $('stage3d');
+    if (!stage) return;
+    if (!window.Office3D || typeof window.Office3D.mount !== 'function') {
+      stage.classList.add('is-flat');
+      var fb = $('mapStage');
+      if (fb) fb.style.display = 'block';
+      var lg0 = $('mapLegend');
+      if (lg0) { lg0.hidden = false; lg0.style.display = 'flex'; }
+      return;
+    }
+    window.Office3D.mount({
+      stage: stage,
+      canvas: $('officeCanvas'),
+      bubbles: $('bubbles3d'),
+      labels: $('labels3d'),
+      strip: $('charStrip'),
+      pills: $('zonePills'),
+      skins: $('skinChips'),
+      chatterBtn: $('chatterBtn'),
+      chatterState: $('chatterState'),
+      status: $('o3dStatus'),
+      store: store,
+      keys: { skin: KEY.skin, chatter: KEY.chatter },
+      onCharacter: openClayCharacter,
+      onZone: openZone,
+      onFallback: function () {
+        var st = $('mapStage');
+        if (st) st.style.display = 'block';
+        var lg = $('mapLegend');
+        if (lg) { lg.hidden = false; lg.style.display = 'flex'; }
+        var tip = $('mapTip');
+        if (tip) tip.textContent = '2.5D 평면도입니다. 핀을 누르면 구역 상세가 열립니다.';
+      },
+      toast: toast,
+      getLatest: function () {
+        var out = [];
+        Object.keys(state.chat).forEach(function (room) {
+          (state.chat[room] || []).forEach(function (m) {
+            if (m && m.text && m.from && m.from !== 'me' && m.from !== 'system') {
+              out.push({ from: m.from, text: m.text, ts: m.ts || 0 });
+            }
+          });
+        });
+        return out;
+      }
+    });
+  }
+
+  function loadKeyring() {
+    var saved = store.get(KEY.keyring, null);
+    if (saved && typeof saved === 'object') {
+      state.keyring.url = saved.url || '';
+      state.keyring.checkedAt = saved.checkedAt || 0;
+    }
+    if ($('keyringInput')) $('keyringInput').value = state.keyring.url;
+    refreshKeyringUI();
+  }
+
+  function refreshKeyringUI() {
+    var url = state.keyring.url;
+    var badge = $('keyringBadge');
+    if (badge) {
+      badge.className = 'badge ' + (url ? 'ok' : '');
+      badge.textContent = url ? '주소 저장됨' : '미연결';
+    }
+    var txt = $('keyringState');
+    if (txt) {
+      txt.className = 'sync-state' + (url ? ' ok' : '');
+      txt.textContent = url
+        ? '키링 주소가 이 브라우저에 저장됐습니다 · 연결은 키링 쪽에서'
+        : '아직 주소가 없습니다 · 나중에 언제든 넣을 수 있어요';
+    }
+  }
+
+  function saveKeyring() {
+    var input = $('keyringInput');
+    state.keyring.url = String(input ? input.value : '').trim();
+    state.keyring.checkedAt = state.keyring.url ? Date.now() : 0;
+    store.set(KEY.keyring, { url: state.keyring.url, checkedAt: state.keyring.checkedAt });
+    refreshKeyringUI();
+    toast(state.keyring.url ? '키링 주소를 저장했습니다.' : '키링 주소를 비웠습니다.');
+  }
+
   function insertMention(token) {
     var input = $('chatInput');
     var value = input.value || '';
@@ -1849,6 +2187,7 @@ window.__ENCRYPTED_TG_PAYLOAD__ = '{"v":1,"enc":"aes-gcm","salt":"yd/NC/K8zcBDwi
       text: text, ts: Date.now()
     };
     pushMessage(room, msg);
+    notifyOfficeChat(room, msg);
     if ($('chatInput')) { $('chatInput').value = ''; }
     autoGrow();
 
@@ -1930,7 +2269,7 @@ window.__ENCRYPTED_TG_PAYLOAD__ = '{"v":1,"enc":"aes-gcm","salt":"yd/NC/K8zcBDwi
     var url = state.settings.officeApiUrl;
     var params = {
       action: 'send',
-      room: room,
+      room: wireRoom(room),
       roomName: ROOMS[room] ? ROOMS[room].name : room,
       author: SENDERS.me.name,
       text: text,
@@ -1950,19 +2289,13 @@ window.__ENCRYPTED_TG_PAYLOAD__ = '{"v":1,"enc":"aes-gcm","salt":"yd/NC/K8zcBDwi
     var added = 0;
     data.messages.forEach(function (m) {
       if (!m || !m.text) return;
-      var room = ROOMS[m.room] ? m.room : 'all';
+      var room = roomKeyOf(m.room);
       var id = m.id ? String(m.id) : ('r' + (m.ts || Date.now()));
       var list = state.chat[room] || (state.chat[room] = []);
       for (var i = 0; i < list.length; i += 1) if (list[i].id === id) return;
       if (list.some(function (x) { return x.from === 'me' && x.text === String(m.text) && Math.abs(Number(x.ts) - Number(m.ts)) < 15000; })) return;
 
-      var from = m.from;
-      if (!from) {
-        var author = String(m.author || '');
-        from = /찌리리\s*하청|하청|jungdoyoon2|Ziriri2/i.test(author) ? 'sub'
-             : (/뮤즈|muse/i.test(author) ? 'muse'
-             : (/찌리리|ziriri/i.test(author) ? 'ziriri' : 'sub'));
-      }
+      var from = senderKeyOf(m.from, m.author);
       list.push({
         id: id, room: room, from: from,
         name: m.author || (SENDERS[from] ? SENDERS[from].name : '에이전트'),
@@ -1971,6 +2304,7 @@ window.__ENCRYPTED_TG_PAYLOAD__ = '{"v":1,"enc":"aes-gcm","salt":"yd/NC/K8zcBDwi
       });
       added += 1;
       state.lastSyncAt = Math.max(state.lastSyncAt, Number(m.ts) || 0);
+      notifyOfficeChat(room, list[list.length - 1]);
     });
     if (added) {
       saveChat();
@@ -2345,6 +2679,7 @@ window.__ENCRYPTED_TG_PAYLOAD__ = '{"v":1,"enc":"aes-gcm","salt":"yd/NC/K8zcBDwi
       });
     });
 
+
     $('togglePw').addEventListener('click', function () {
       var input = $('loginPassword');
       input.type = input.type === 'password' ? 'text' : 'password';
@@ -2414,6 +2749,9 @@ window.__ENCRYPTED_TG_PAYLOAD__ = '{"v":1,"enc":"aes-gcm","salt":"yd/NC/K8zcBDwi
       toast('모든 서비스 사용량을 0%로 초기화했습니다.');
     });
     $('aiSyncBtn').addEventListener('click', gotoSetup);
+
+    /* 키링 연동 */
+    if ($('keyringSaveBtn')) $('keyringSaveBtn').addEventListener('click', saveKeyring);
   }
 
   function autoGrow() {
@@ -2427,14 +2765,17 @@ window.__ENCRYPTED_TG_PAYLOAD__ = '{"v":1,"enc":"aes-gcm","salt":"yd/NC/K8zcBDwi
     loadChat();
     loadAi();
     loadSettings();
+    loadKeyring();
     initEvents();
     renderMap();
+    renderZoneChips();
     renderRoomTabs();
     renderMessages();
     renderAi();
     refreshDashboardStats();
     checkAiResets();
     tickAi();
+    initOffice3d();
     window.setInterval(function () {
       if (!state.ready) return;
       checkAiResets();
@@ -2502,6 +2843,9 @@ window.__ENCRYPTED_TG_PAYLOAD__ = '{"v":1,"enc":"aes-gcm","salt":"yd/NC/K8zcBDwi
     nextResetAt: nextResetAt,
     formatHMS: formatHMS,
     saveSettings: saveSettings,
+    saveKeyring: saveKeyring,
+    latestMessageFrom: latestMessageFrom,
+    openClayCharacter: openClayCharacter,
     testConnection: testConnection,
     startPolling: startPolling,
     stopPolling: stopPolling,
